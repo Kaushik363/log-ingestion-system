@@ -52,9 +52,12 @@ export default function App() {
     setFilters(prev => {
       const updated = { ...prev, [field]: val }
       filtersRef.current = updated
+      if (field !== "message") {
+        loadLogs(updated)
+      }
       return updated
     })
-  }, [])
+  }, [loadLogs])
 
   const handleSearch = useCallback(() => {
     loadLogs(filtersRef.current)

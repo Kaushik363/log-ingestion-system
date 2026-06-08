@@ -32,7 +32,7 @@ const validateLog=(req,res,next)=>{
             });
         }
 
-        //check for metadata object format
+        //checking metadata object format
         if(field==="metadata"){
             if(typeof body[field]!=="object"||Array.isArray(body[field])){
                 return res.status(400).json({
@@ -48,6 +48,7 @@ const validateLog=(req,res,next)=>{
             });
         }
     }
+    //valid levels
     if(!VALID_LEVELS.includes(body.level)){
         return res.status(400).json({
             error: `Field "level" must be one of: ${VALID_LEVELS.join(", ")}. Got: "${body.level}"`,

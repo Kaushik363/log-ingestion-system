@@ -1,5 +1,5 @@
 const express=require("express");
-const {v4: uuidv4} = require("uuid");
+const { randomUUID } = require("crypto")
 const {appendLog, readLogs}=require("../utils/fileStore");
 const {validateLog}=require("../middleware/validate");
 
@@ -9,7 +9,7 @@ const router=express.Router();
 router.post("/",validateLog,(req,res)=>{
     try{
         const logEntry={
-            id: uuidv4(),
+            id: randomUUID(),
             ...req.body,
         };
 

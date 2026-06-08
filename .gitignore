@@ -5,6 +5,7 @@ backend/src/data/logs.json
 
 .env
 .env.local
+.env.docker
 dist/
 build/
 

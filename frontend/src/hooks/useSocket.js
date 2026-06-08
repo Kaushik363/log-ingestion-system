@@ -9,8 +9,8 @@ export const useSocket = (onNewLog) => {
   }, [onNewLog])
 
   useEffect(() => {
-    const socket = io("http://localhost:3000", {
-      transports: ["websocket"]
+    const socket = io(import.meta.env.VITE_API_URL || "http://localhost:3000", {
+        transports: ["websocket"]
     })
 
     socket.on("connect", () => console.log("Socket connected:", socket.id))

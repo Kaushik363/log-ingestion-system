@@ -49,7 +49,7 @@ export default function FilterBar({ filters, setField, onSearch, onClear, loadin
       <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginBottom: "16px" }}>
         <div style={{ flex: 2, minWidth: "150px" }}>
           {label("Search")}
-          <input style={inp} placeholder="search logs..." value={filters.message} onChange={handleMsgChange} />
+          <input style={inp} placeholder="search logs" value={filters.message} onChange={handleMsgChange} />
         </div>
 
         <div style={{ flex: 1, minWidth: "130px" }}>
