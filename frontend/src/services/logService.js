@@ -1,24 +1,29 @@
-import axios from "axios";
+import axios from "axios"
 
-const BASE_URL="http://localhost:3000";
+const api = axios.create({
+  baseURL: "http://localhost:3000",
+  timeout: 10000
+})
 
-const api=axios.create({
-    baseURL: BASE_URL,
-    timeout: 10000,
-});
+export const fetchLogs = async (filters = {}) => {
+  const params = Object.fromEntries(
+    Object.entries(filters).filter(([_, v]) => v !== "")
+  )
 
-//fetch logs
-export const fetchLogs=async(filters={})=>{
-    const cleanParams=Object.fromEntries(
-        Object.entries(filters).filter(([__dirname,v])=>v!=="")
-    );
+  if (params.timestamp_start) {
+    params.timestamp_start = new Date(params.timestamp_start).toISOString()
+  }
+  if (params.timestamp_end) {
+    const d = new Date(params.timestamp_end)
+    d.setSeconds(59)
+    params.timestamp_end = d.toISOString()
+  }
 
-    const response=await api.get("/logs",{ params: cleanParams});
-    return response.data;
-};
+  const res = await api.get("/logs", { params })
+  return res.data
+}
 
-
-export const ingestLog = async (logEntry) => {
-  const response = await api.post("/logs", logEntry);
-  return response.data;
-};
+export const ingestLog = async (log) => {
+  const res = await api.post("/logs", log)
+  return res.data
+}
