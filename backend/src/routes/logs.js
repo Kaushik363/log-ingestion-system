@@ -47,7 +47,7 @@ const buildFilterFn=(query)=>{
     }=query;
 
     const msgLower=message? message.toLowerCase(): null;
-    const tsStart=timestamp_start? new Date(timestamp_start): null;
+    const tsStart = timestamp_start ? new Date(timestamp_start) : null;
     const tsEnd = timestamp_end ? new Date(timestamp_end) : null;
 
     return (log)=>{
@@ -78,7 +78,6 @@ router.get("/",(req,res)=>{
         const logs=readLogs();
 
         const filterFn=buildFilterFn(req.query);
-
         const filtered=logs.filter(filterFn).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
 
         return res.status(200).json(filtered);

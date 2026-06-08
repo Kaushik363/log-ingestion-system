@@ -1,31 +1,24 @@
-import { useEffect } from "react";
-import {io} from "socket.io-client";
+import { useEffect, useRef } from "react"
+import { io } from "socket.io-client"
 
-const SOCKET_URL="http://localhost:3000";
+export const useSocket = (onNewLog) => {
+  const onNewLogRef = useRef(onNewLog)
 
-let socket=null;
+  useEffect(() => {
+    onNewLogRef.current = onNewLog
+  }, [onNewLog])
 
-export const useSocket=(onNewLog)=>{
-    useEffect(()=>{
-        socket=io(SOCKET_URL,{
-            transports: ["websocket"],
-        });
+  useEffect(() => {
+    const socket = io("http://localhost:3000", {
+      transports: ["websocket"]
+    })
 
-        socket.on("connect",()=>{
-            console.log("Socket connected:", socket.id);
-        });
+    socket.on("connect", () => console.log("Socket connected:", socket.id))
 
-        socket.on("new_log",(log)=>{
-            onNewLog(log);
-        });
-
-        socket.on("disconnect",()=>{
-            console.log("Socket disconnected");
-        });
-
-        return ()=>{
-            socket.disconnect();
-            socket=null;
-        };
-    },[]);
-};
+    socket.on("new_log", (log) => {
+      onNewLogRef.current(log)
+    })
+    socket.on("disconnect", () => console.log("Socket disconnected"))
+    return () => socket.disconnect()
+  }, [])
+}
